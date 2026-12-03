@@ -5,7 +5,6 @@
   "python.terminal.activateEnvironment": true,
 
   "dbt.dbtIntegration": "core",
-  "dbt.dbtPythonPathOverride": "/home/dustin/Desktop/target_ae/bai-tap-semantic-dq-governance/.venv/bin/python",
   "dbt.allowListFolders": [
     "bai-tap-semantic-dq-governance/lab",
     "bai-tap-kimball-data-vault/lab",

@@ -6,22 +6,20 @@ models:
       name: orders
     agg_time_dimension: order_date
     columns:
-      # ---- Entity: khoá để MetricFlow tự join ----
+      # -- entity: khóa để metricflow tự join 
       - name: order_id
-        data_type: bigint
-        data_tests: [unique, not_null]
-        entity: {type: primary, name: sales_order}
+        data_tests: [unique, not_null] 
+        entity: {type: primary, name: sales_order} # sales_order là tên entity trong semantic layer, type: primary nghĩa là khóa chính
       - name: customer_id
-        entity: {type: foreign, name: customer}
+        entity: {type: foreign, name: customer} # customer là tên entity trong semantic layer, type: foreign nghĩa là khóa ngoại
       - name: utm_source
-        entity: {type: foreign, name: marketing_channel}
-
-      # ---- Dimension thời gian ----
+        entity: {type: foreign, name: marketing_channel} # marketing_channel là tên entity trong semantic layer, type: foreign nghĩa là khóa ngoại
+      # --  Dimension thời gian 
       - name: order_date
-        granularity: day
+        granualarity: day
         dimension: {type: time}
-
-      # ---- Dimension phân loại (để group by / filter) ----
+      
+      # -- dimension phân loại để group by 
       - name: channel
         dimension: {type: categorical}
       - name: payment_method
@@ -30,27 +28,10 @@ models:
         dimension: {type: categorical}
       - name: is_cancelled
         dimension: {type: categorical}
-    metrics:
-      - name: orders
-        label: Orders (excl, cancelled)
-        type: simple 
-        agg: count
-        expr: order_id
-        filter: "{{ Dimension('sales_order__is_cancelled') }} = false"
-      - name: buyers 
-        label: Buyers (distinct customers, excl. cancelled)
-        type: simple
-        agg: count_distinct
-        expr: customer_id
-        filter: "{{ Dimension('sales_order__is_cancelled') }} = false"
-        
-      - name: aov 
-        label: Average order value (exxc. cancelled)
-        type: ratio
-        numerator: revenue
-        denominator: orders
-    
+      
+      
 
+  
   - name: fct_order_items
     description: "Grain: 1 dòng / dòng hàng."
     semantic_model:
@@ -58,71 +39,46 @@ models:
       name: order_items
     agg_time_dimension: order_date
     columns:
+      # -- entity
       - name: order_item_id
         data_tests: [unique, not_null]
-        entity: {type: primary, name: order_item}
+        entity: {type: primary, name: order_item} # order_item là tên entity trong semantic layer, type: primary nghĩa là khóa chính
       - name: order_id
-        entity: {type: foreign, name: sales_order}
+        entity: {type: foreign, name: sales_order} # sales_order là tên entity trong semantic layer, type: foreign nghĩa là khóa ngoại
       - name: product_id
-        entity: {type: foreign, name: product}
-      - name: customer_id
-        entity: {type: foreign, name: customer}
-        data_type: bigint
+        entity: {type: foreign, name: product} # product là tên entity trong semantic
+      - name: customer_id 
+        entity: {type: foreign, name: customer} # customer là tên entity trong semantic layer, type: foreign nghĩa là khóa ngoại
       - name: utm_source
-        entity: {type: foreign, name: marketing_channel}
+        entity: {type: foreign, name: marketing_channel} # marketing_channel là tên entity trong semantic layer, type: foreign nghĩa là khóa ngoại
+      # -- entity time
       - name: order_date
-        granularity: day
+        granualarity: day
         dimension: {type: time}
-    metrics:
-      - name: revenue
-        label: Revenue (cancel orders) 
-        type: simple
-        agg: sum
-        expr: line_amount
-        filter: "{{ Dimension('sales_order__is_cancelled') }} = false"
       
-      - name: cogs
-        label: Cost of goods sold 
-        type: simple
-        agg: sum
-        expr: line_cost
-        filter: "{{ Dimension('sales_order__is_cancelled') }} = false"
-        hidden: true 
+
 
   - name: fct_refunds
     description: "Grain: 1 dòng / lần hoàn tiền. Thời gian = ngày hoàn tiền."
-    semantic_model: 
+    semantic_model:
       enabled: true
       name: refunds
     agg_time_dimension: refund_date
     columns:
+      # -- entity
       - name: refund_id
-        data_tests: [unique, not_null]
         entity: {type: primary, name: refund}
-      - name: order_id
-        data_type: bigint
-        entity: {type: foreign, name: sales_order}
+        data_tests: [unique, not_null]
+      - name: order_id 
+        entity: {type: foreign, name: sales_order} # sales_order là tên entity trong semantic layer, type: foreign nghĩa là khóa ngoại
+      
+      # dimension 
       - name: reason
         dimension: {type: categorical}
       - name: refund_date
-        granularity: day
+        granualarity: day
         dimension: {type: time}
-    metrics:
-      - name: refunds
-        label: Refund amount (by refund date)
-        type: simple
-        agg: sum
-        expr: refund_amount
-      
-      - name: refund_rate
-        label: Refund rate (refunds / revenue)
-        type: ratio
-        numerator: refunds
-        denominator: revenue
-   
-      
-      
-      
+
 
   - name: dim_products
     description: "1 dòng / sản phẩm."
@@ -132,21 +88,14 @@ models:
     columns:
       - name: product_id
         data_tests: [unique, not_null]
-        entity: {type: primary, name: product}
+        entity: {type: primary, name: product} # product là tên entity trong semantic layer, type: primary nghĩa là khóa chính
       - name: category
         dimension: {type: categorical}
       - name: brand
-        dimension: {type: categorical}
+        dimension: {type: categorical} 
 
 
 
 
 
-
-
-
-
-
-
-
-
+        
