@@ -4,11 +4,12 @@ models:
     semantic_model:
       enabled: true
       name: sessions
+    agg_time_dimension: session_date
     columns:
       - name: session_id
         data_tests: [unique, not_null]
         entity: {type: primary, name: session}
-      - name: customer
+      - name: customer_id
         entity: {type: foreign, name: customer}
       - name: utm_source
         entity: {type: foreign, name: marketing_channel}
@@ -19,7 +20,12 @@ models:
       - name: session_date
         granularity: day
         dimension: {type: time}
-      
+    metrics:
+      - name: sessions
+        label: Số phiên truy cập
+        type: simple
+        agg: count
+        expr: session_id
 
 
   - name: fct_ad_spend
@@ -27,7 +33,7 @@ models:
     semantic_model:
       enabled: true
       name: ad_spend
-    agg_time_dimension: ad_date
+    agg_time_dimension: spend_date
     columns:
       - name: ad_spend_id
         data_tests: [unique, not_null]
@@ -39,6 +45,12 @@ models:
       - name: spend_date
         granularity: day
         dimension: {type: time}
+    metrics:
+      - name: ad_spend
+        label: Chi phí quảng cáo
+        type: simple
+        agg: sum
+        expr: spend
 
   - name: dim_marketing_channels
     description: "1 dòng / utm_source."

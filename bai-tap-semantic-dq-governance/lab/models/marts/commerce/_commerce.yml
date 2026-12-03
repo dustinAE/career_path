@@ -16,7 +16,7 @@ models:
         entity: {type: foreign, name: marketing_channel} # marketing_channel là tên entity trong semantic layer, type: foreign nghĩa là khóa ngoại
       # --  Dimension thời gian 
       - name: order_date
-        granualarity: day
+        granularity: day
         dimension: {type: time}
       
       # -- dimension phân loại để group by 
@@ -28,8 +28,19 @@ models:
         dimension: {type: categorical}
       - name: is_cancelled
         dimension: {type: categorical}
-      
-      
+    metrics:
+      - name: orders
+        label: Số đơn (không tính đơn hủy)
+        type: simple 
+        agg: count
+        expr: order_id
+        filter: "{{ Dimension('sales_order__is_cancelled') }} = false"
+      - name: buyers
+        label: Số người mua (distinct)
+        type: simple
+        agg: count_distinct
+        expr: customer_id
+        filter: "{{ Dimension('sales_order__is_cancelled') }} = false"
 
   
   - name: fct_order_items
@@ -53,10 +64,22 @@ models:
         entity: {type: foreign, name: marketing_channel} # marketing_channel là tên entity trong semantic layer, type: foreign nghĩa là khóa ngoại
       # -- entity time
       - name: order_date
-        granualarity: day
+        granularity: day
         dimension: {type: time}
-      
-
+    metrics:
+      - name: revenue
+        label: Doanh thu (tiền hàng, không tính đơn hủy)
+        type: simple
+        agg: sum
+        expr: line_amount
+        filter: "{{ Dimension('sales_order__is_cancelled') }} = false"
+      - name: cogs 
+        label: Gía vốn
+        type: simple
+        agg: sum
+        expr: line_cost
+        filter: "{{ Dimension('sales_order__is_cancelled') }}` = false"
+        hidden: true
 
   - name: fct_refunds
     description: "Grain: 1 dòng / lần hoàn tiền. Thời gian = ngày hoàn tiền."
@@ -76,10 +99,16 @@ models:
       - name: reason
         dimension: {type: categorical}
       - name: refund_date
-        granualarity: day
+        granularity: day
         dimension: {type: time}
-
-
+    metrics:
+      - name: refunds
+        label: Tiền hoàn trả
+        type: simple
+        agg: sum 
+        expr: refund_amount
+        filter: "{{ Dimension('sales_order__is_cancelled') }} = false"
+    
   - name: dim_products
     description: "1 dòng / sản phẩm."
     semantic_model:

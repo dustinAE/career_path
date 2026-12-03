@@ -1,0 +1,122 @@
+[0m09:42:00.482208 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x725b6c6d1940>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x725b6eb89310>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x725b69773ed0>]}
+
+
+============================== 09:42:00.485895 | a4afd1da-9573-434c-a2d3-704d385096e6 ==============================
+[0m09:42:00.485895 [info ] [MainThread]: Running with dbt=1.12.6
+[0m09:42:00.486442 [debug] [MainThread]: running dbt with arguments {'warn_error': 'None', 'hints_enabled': 'True', 'indirect_selection': 'eager', 'cache_selected_only': 'False', 'quiet': 'False', 'log_cache_events': 'False', 'invocation_command': 'dbt parse --profiles-dir .', 'fail_fast': 'False', 'write_json': 'True', 'log_format': 'default', 'partial_parse': 'True', 'target_path': 'None', 'use_experimental_parser': 'False', 'version_check': 'True', 'send_anonymous_usage_stats': 'True', 'empty': 'None', 'no_print': 'None', 'introspect': 'True', 'profiles_dir': '.', 'debug': 'False', 'maximum_seed_size_mib': '1', 'log_path': '/home/dustin/Desktop/target_ae/bai-tap-semantic-dq-governance/dap-an/logs', 'use_colors': 'True', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'static_parser': 'True', 'printer_width': '80'}
+[0m09:42:00.488818 [error] [MainThread]: [[31mERROR[0m]: Encountered an error:
+Runtime Error
+  Could not find profile named 'lab'
+[0m09:42:00.489559 [debug] [MainThread]: Resource report: {"command_name": "parse", "command_success": false, "command_wall_clock_time": 0.092415676, "process_in_blocks": "8496", "process_kernel_time": 0.086959, "process_mem_max_rss": "132476", "process_out_blocks": "8", "process_user_time": 1.240419}
+[0m09:42:00.490019 [debug] [MainThread]: Command `dbt parse` failed at 09:42:00.489930 after 0.09 seconds
+[0m09:42:00.490369 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x725b697c3230>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x725b69863410>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x725b696218c0>]}
+[0m09:42:00.490815 [debug] [MainThread]: Flushing usage events
+[0m09:42:03.007077 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m09:42:05.545656 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x73657b2d9940>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x73657c6d1f90>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7365779cbd90>]}
+
+
+============================== 09:42:05.549792 | 0a390830-9db1-4bfc-900f-a4b092423419 ==============================
+[0m09:42:05.549792 [info ] [MainThread]: Running with dbt=1.12.6
+[0m09:42:05.550336 [debug] [MainThread]: running dbt with arguments {'hints_enabled': 'True', 'no_print': 'None', 'use_experimental_parser': 'False', 'version_check': 'True', 'log_cache_events': 'False', 'send_anonymous_usage_stats': 'True', 'invocation_command': 'dbt list dimensions --metrics revenue', 'cache_selected_only': 'False', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'maximum_seed_size_mib': '1', 'static_parser': 'True', 'introspect': 'True', 'quiet': 'True', 'log_format': 'default', 'debug': 'False', 'fail_fast': 'False', 'printer_width': '80', 'target_path': 'None', 'warn_error': 'None', 'partial_parse': 'True', 'indirect_selection': 'eager', 'log_path': '/home/dustin/Desktop/target_ae/bai-tap-semantic-dq-governance/dap-an/logs', 'profiles_dir': '/home/dustin/Desktop/target_ae/bai-tap-semantic-dq-governance/dap-an', 'empty': 'None', 'use_colors': 'True', 'write_json': 'True'}
+[0m09:42:05.559209 [info ] [MainThread]: dbt version: 1.12.6
+[0m09:42:05.559693 [info ] [MainThread]: python version: 3.13.15
+[0m09:42:05.559938 [info ] [MainThread]: python path: /home/dustin/Desktop/target_ae/bai-tap-semantic-dq-governance/.venv/bin/python3
+[0m09:42:05.560138 [info ] [MainThread]: os info: Linux-7.0.0-44-generic-x86_64-with-glibc2.39
+[0m09:42:05.560387 [info ] [MainThread]: Using profiles dir at /home/dustin/Desktop/target_ae/bai-tap-semantic-dq-governance/dap-an
+[0m09:42:05.560658 [info ] [MainThread]: Using profiles.yml file at /home/dustin/Desktop/target_ae/bai-tap-semantic-dq-governance/dap-an/profiles.yml
+[0m09:42:05.560890 [info ] [MainThread]: Using dbt_project.yml file at /home/dustin/Desktop/target_ae/bai-tap-semantic-dq-governance/dap-an/dbt_project.yml
+[0m09:42:05.695189 [info ] [MainThread]: Configuration:
+[0m09:42:05.695619 [info ] [MainThread]:   profiles.yml file [[31mERROR not found[0m]
+[0m09:42:05.695844 [info ] [MainThread]:   dbt_project.yml file [[32mOK found and valid[0m]
+[0m09:42:05.696041 [info ] [MainThread]: Required dependencies:
+[0m09:42:05.696269 [debug] [MainThread]: Executing "git --help"
+[0m09:42:05.698105 [debug] [MainThread]: STDOUT: "b"usage: git [-v | --version] [-h | --help] [-C <path>] [-c <name>=<value>]\n           [--exec-path[=<path>]] [--html-path] [--man-path] [--info-path]\n           [-p | --paginate | -P | --no-pager] [--no-replace-objects] [--bare]\n           [--git-dir=<path>] [--work-tree=<path>] [--namespace=<name>]\n           [--config-env=<name>=<envvar>] <command> [<args>]\n\nThese are common Git commands used in various situations:\n\nstart a working area (see also: git help tutorial)\n   clone     Clone a repository into a new directory\n   init      Create an empty Git repository or reinitialize an existing one\n\nwork on the current change (see also: git help everyday)\n   add       Add file contents to the index\n   mv        Move or rename a file, a directory, or a symlink\n   restore   Restore working tree files\n   rm        Remove files from the working tree and from the index\n\nexamine the history and state (see also: git help revisions)\n   bisect    Use binary search to find the commit that introduced a bug\n   diff      Show changes between commits, commit and working tree, etc\n   grep      Print lines matching a pattern\n   log       Show commit logs\n   show      Show various types of objects\n   status    Show the working tree status\n\ngrow, mark and tweak your common history\n   branch    List, create, or delete branches\n   commit    Record changes to the repository\n   merge     Join two or more development histories together\n   rebase    Reapply commits on top of another base tip\n   reset     Reset current HEAD to the specified state\n   switch    Switch branches\n   tag       Create, list, delete or verify a tag object signed with GPG\n\ncollaborate (see also: git help workflows)\n   fetch     Download objects and refs from another repository\n   pull      Fetch from and integrate with another repository or a local branch\n   push      Update remote refs along with associated objects\n\n'git help -a' and 'git help -g' list available subcommands and some\nconcept guides. See 'git help <command>' or 'git help <concept>'\nto read about a specific subcommand or concept.\nSee 'git help git' for an overview of the system.\n""
+[0m09:42:05.698462 [debug] [MainThread]: STDERR: "b''"
+[0m09:42:05.698721 [info ] [MainThread]:  - git [[32mOK found[0m]
+
+[0m09:42:05.698955 [info ] [MainThread]: Connection test skipped since no profile was found
+[0m09:42:05.699235 [info ] [MainThread]: [31m1 check failed:[0m
+[0m09:42:05.699492 [info ] [MainThread]: dbt looked for a profiles.yml file in /home/dustin/Desktop/target_ae/bai-tap-semantic-dq-governance/dap-an/profiles.yml, but did
+not find one. For more information on configuring your profile, consult the
+documentation:
+
+https://docs.getdbt.com/docs/configure-your-profile
+
+
+[0m09:42:05.700166 [debug] [MainThread]: Resource report: {"command_name": "debug", "command_success": false, "command_wall_clock_time": 0.2439838, "process_in_blocks": "496", "process_kernel_time": 0.123887, "process_mem_max_rss": "152428", "process_out_blocks": "24", "process_user_time": 1.940232}
+[0m09:42:05.700605 [debug] [MainThread]: Command `cli debug` failed at 09:42:05.700533 after 0.24 seconds
+[0m09:42:05.700922 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x73657b0450f0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7365777e3530>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7365777a69c0>]}
+[0m09:42:05.701308 [debug] [MainThread]: Flushing usage events
+[0m09:42:06.671801 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m09:42:08.779589 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7f94a5cd5940>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7f94a23fbed0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7f94a23fb9d0>]}
+
+
+============================== 09:42:08.782933 | edaf4414-2504-4e3f-b80c-f5306c2eef61 ==============================
+[0m09:42:08.782933 [info ] [MainThread]: Running with dbt=1.12.6
+[0m09:42:08.783419 [debug] [MainThread]: running dbt with arguments {'introspect': 'True', 'hints_enabled': 'True', 'invocation_command': 'dbt query --metrics revenue --group-by metric_time__month --explain', 'cache_selected_only': 'False', 'maximum_seed_size_mib': '1', 'debug': 'False', 'log_path': '/home/dustin/Desktop/target_ae/bai-tap-semantic-dq-governance/dap-an/logs', 'empty': 'None', 'printer_width': '80', 'partial_parse': 'True', 'use_colors': 'True', 'log_cache_events': 'False', 'use_experimental_parser': 'False', 'quiet': 'True', 'no_print': 'None', 'write_json': 'True', 'warn_error': 'None', 'fail_fast': 'False', 'indirect_selection': 'eager', 'profiles_dir': '/home/dustin/Desktop/target_ae/bai-tap-semantic-dq-governance/dap-an', 'target_path': 'None', 'static_parser': 'True', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'log_format': 'default', 'send_anonymous_usage_stats': 'True', 'version_check': 'True'}
+[0m09:42:08.792485 [info ] [MainThread]: dbt version: 1.12.6
+[0m09:42:08.793000 [info ] [MainThread]: python version: 3.13.15
+[0m09:42:08.793236 [info ] [MainThread]: python path: /home/dustin/Desktop/target_ae/bai-tap-semantic-dq-governance/.venv/bin/python3
+[0m09:42:08.793432 [info ] [MainThread]: os info: Linux-7.0.0-44-generic-x86_64-with-glibc2.39
+[0m09:42:08.793636 [info ] [MainThread]: Using profiles dir at /home/dustin/Desktop/target_ae/bai-tap-semantic-dq-governance/dap-an
+[0m09:42:08.793816 [info ] [MainThread]: Using profiles.yml file at /home/dustin/Desktop/target_ae/bai-tap-semantic-dq-governance/dap-an/profiles.yml
+[0m09:42:08.793992 [info ] [MainThread]: Using dbt_project.yml file at /home/dustin/Desktop/target_ae/bai-tap-semantic-dq-governance/dap-an/dbt_project.yml
+[0m09:42:08.923023 [info ] [MainThread]: Configuration:
+[0m09:42:08.923426 [info ] [MainThread]:   profiles.yml file [[31mERROR not found[0m]
+[0m09:42:08.923654 [info ] [MainThread]:   dbt_project.yml file [[32mOK found and valid[0m]
+[0m09:42:08.923850 [info ] [MainThread]: Required dependencies:
+[0m09:42:08.924129 [debug] [MainThread]: Executing "git --help"
+[0m09:42:08.926248 [debug] [MainThread]: STDOUT: "b"usage: git [-v | --version] [-h | --help] [-C <path>] [-c <name>=<value>]\n           [--exec-path[=<path>]] [--html-path] [--man-path] [--info-path]\n           [-p | --paginate | -P | --no-pager] [--no-replace-objects] [--bare]\n           [--git-dir=<path>] [--work-tree=<path>] [--namespace=<name>]\n           [--config-env=<name>=<envvar>] <command> [<args>]\n\nThese are common Git commands used in various situations:\n\nstart a working area (see also: git help tutorial)\n   clone     Clone a repository into a new directory\n   init      Create an empty Git repository or reinitialize an existing one\n\nwork on the current change (see also: git help everyday)\n   add       Add file contents to the index\n   mv        Move or rename a file, a directory, or a symlink\n   restore   Restore working tree files\n   rm        Remove files from the working tree and from the index\n\nexamine the history and state (see also: git help revisions)\n   bisect    Use binary search to find the commit that introduced a bug\n   diff      Show changes between commits, commit and working tree, etc\n   grep      Print lines matching a pattern\n   log       Show commit logs\n   show      Show various types of objects\n   status    Show the working tree status\n\ngrow, mark and tweak your common history\n   branch    List, create, or delete branches\n   commit    Record changes to the repository\n   merge     Join two or more development histories together\n   rebase    Reapply commits on top of another base tip\n   reset     Reset current HEAD to the specified state\n   switch    Switch branches\n   tag       Create, list, delete or verify a tag object signed with GPG\n\ncollaborate (see also: git help workflows)\n   fetch     Download objects and refs from another repository\n   pull      Fetch from and integrate with another repository or a local branch\n   push      Update remote refs along with associated objects\n\n'git help -a' and 'git help -g' list available subcommands and some\nconcept guides. See 'git help <command>' or 'git help <concept>'\nto read about a specific subcommand or concept.\nSee 'git help git' for an overview of the system.\n""
+[0m09:42:08.926660 [debug] [MainThread]: STDERR: "b''"
+[0m09:42:08.926911 [info ] [MainThread]:  - git [[32mOK found[0m]
+
+[0m09:42:08.927134 [info ] [MainThread]: Connection test skipped since no profile was found
+[0m09:42:08.927482 [info ] [MainThread]: [31m1 check failed:[0m
+[0m09:42:08.927818 [info ] [MainThread]: dbt looked for a profiles.yml file in /home/dustin/Desktop/target_ae/bai-tap-semantic-dq-governance/dap-an/profiles.yml, but did
+not find one. For more information on configuring your profile, consult the
+documentation:
+
+https://docs.getdbt.com/docs/configure-your-profile
+
+
+[0m09:42:08.928499 [debug] [MainThread]: Resource report: {"command_name": "debug", "command_success": false, "command_wall_clock_time": 0.23567365, "process_in_blocks": "8", "process_kernel_time": 0.095868, "process_mem_max_rss": "149456", "process_out_blocks": "16", "process_user_time": 1.759582}
+[0m09:42:08.928879 [debug] [MainThread]: Command `cli debug` failed at 09:42:08.928811 after 0.24 seconds
+[0m09:42:08.929177 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7f94a5a3d0f0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7f94a21da9f0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7f94a219a7a0>]}
+[0m09:42:08.929516 [debug] [MainThread]: Flushing usage events
+[0m09:42:10.009933 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m09:42:14.649962 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x725d9bfb9940>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x725d985d7ed0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x725d985d7b10>]}
+
+
+============================== 09:42:14.652793 | fbb68c2c-ea93-4770-8f5e-a646ba023a0b ==============================
+[0m09:42:14.652793 [info ] [MainThread]: Running with dbt=1.12.6
+[0m09:42:14.653184 [debug] [MainThread]: running dbt with arguments {'partial_parse': 'True', 'invocation_command': 'dbt list dimensions --metrics revenue', 'indirect_selection': 'eager', 'log_path': '/home/dustin/Desktop/target_ae/bai-tap-semantic-dq-governance/dap-an/logs', 'hints_enabled': 'True', 'cache_selected_only': 'False', 'introspect': 'True', 'version_check': 'True', 'no_print': 'None', 'warn_error': 'None', 'log_format': 'default', 'fail_fast': 'False', 'maximum_seed_size_mib': '1', 'target_path': 'None', 'static_parser': 'True', 'use_experimental_parser': 'False', 'empty': 'None', 'write_json': 'True', 'send_anonymous_usage_stats': 'True', 'use_colors': 'True', 'profiles_dir': '/home/dustin/Desktop/target_ae/bai-tap-semantic-dq-governance/dap-an', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'debug': 'False', 'printer_width': '80', 'log_cache_events': 'False', 'quiet': 'True'}
+[0m09:42:14.660312 [info ] [MainThread]: dbt version: 1.12.6
+[0m09:42:14.660646 [info ] [MainThread]: python version: 3.13.15
+[0m09:42:14.660851 [info ] [MainThread]: python path: /home/dustin/Desktop/target_ae/bai-tap-semantic-dq-governance/.venv/bin/python3
+[0m09:42:14.661042 [info ] [MainThread]: os info: Linux-7.0.0-44-generic-x86_64-with-glibc2.39
+[0m09:42:14.661251 [info ] [MainThread]: Using profiles dir at /home/dustin/Desktop/target_ae/bai-tap-semantic-dq-governance/dap-an
+[0m09:42:14.661447 [info ] [MainThread]: Using profiles.yml file at /home/dustin/Desktop/target_ae/bai-tap-semantic-dq-governance/dap-an/profiles.yml
+[0m09:42:14.661630 [info ] [MainThread]: Using dbt_project.yml file at /home/dustin/Desktop/target_ae/bai-tap-semantic-dq-governance/dap-an/dbt_project.yml
+[0m09:42:14.771400 [info ] [MainThread]: Configuration:
+[0m09:42:14.771758 [info ] [MainThread]:   profiles.yml file [[31mERROR not found[0m]
+[0m09:42:14.771974 [info ] [MainThread]:   dbt_project.yml file [[32mOK found and valid[0m]
+[0m09:42:14.772169 [info ] [MainThread]: Required dependencies:
+[0m09:42:14.772420 [debug] [MainThread]: Executing "git --help"
+[0m09:42:14.774080 [debug] [MainThread]: STDOUT: "b"usage: git [-v | --version] [-h | --help] [-C <path>] [-c <name>=<value>]\n           [--exec-path[=<path>]] [--html-path] [--man-path] [--info-path]\n           [-p | --paginate | -P | --no-pager] [--no-replace-objects] [--bare]\n           [--git-dir=<path>] [--work-tree=<path>] [--namespace=<name>]\n           [--config-env=<name>=<envvar>] <command> [<args>]\n\nThese are common Git commands used in various situations:\n\nstart a working area (see also: git help tutorial)\n   clone     Clone a repository into a new directory\n   init      Create an empty Git repository or reinitialize an existing one\n\nwork on the current change (see also: git help everyday)\n   add       Add file contents to the index\n   mv        Move or rename a file, a directory, or a symlink\n   restore   Restore working tree files\n   rm        Remove files from the working tree and from the index\n\nexamine the history and state (see also: git help revisions)\n   bisect    Use binary search to find the commit that introduced a bug\n   diff      Show changes between commits, commit and working tree, etc\n   grep      Print lines matching a pattern\n   log       Show commit logs\n   show      Show various types of objects\n   status    Show the working tree status\n\ngrow, mark and tweak your common history\n   branch    List, create, or delete branches\n   commit    Record changes to the repository\n   merge     Join two or more development histories together\n   rebase    Reapply commits on top of another base tip\n   reset     Reset current HEAD to the specified state\n   switch    Switch branches\n   tag       Create, list, delete or verify a tag object signed with GPG\n\ncollaborate (see also: git help workflows)\n   fetch     Download objects and refs from another repository\n   pull      Fetch from and integrate with another repository or a local branch\n   push      Update remote refs along with associated objects\n\n'git help -a' and 'git help -g' list available subcommands and some\nconcept guides. See 'git help <command>' or 'git help <concept>'\nto read about a specific subcommand or concept.\nSee 'git help git' for an overview of the system.\n""
+[0m09:42:14.774450 [debug] [MainThread]: STDERR: "b''"
+[0m09:42:14.774673 [info ] [MainThread]:  - git [[32mOK found[0m]
+
+[0m09:42:14.774888 [info ] [MainThread]: Connection test skipped since no profile was found
+[0m09:42:14.775115 [info ] [MainThread]: [31m1 check failed:[0m
+[0m09:42:14.775343 [info ] [MainThread]: dbt looked for a profiles.yml file in /home/dustin/Desktop/target_ae/bai-tap-semantic-dq-governance/dap-an/profiles.yml, but did
+not find one. For more information on configuring your profile, consult the
+documentation:
+
+https://docs.getdbt.com/docs/configure-your-profile
+
+
+[0m09:42:14.775949 [debug] [MainThread]: Resource report: {"command_name": "debug", "command_success": false, "command_wall_clock_time": 0.20189708, "process_in_blocks": "0", "process_kernel_time": 0.085058, "process_mem_max_rss": "149512", "process_out_blocks": "24", "process_user_time": 1.544068}
+[0m09:42:14.776408 [debug] [MainThread]: Command `cli debug` failed at 09:42:14.776335 after 0.20 seconds
+[0m09:42:14.776721 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x725d9bd250f0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x725d983b6b10>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x725d983767a0>]}
+[0m09:42:14.777057 [debug] [MainThread]: Flushing usage events
+[0m09:42:15.903875 [debug] [MainThread]: An error was encountered while trying to flush usage events
