@@ -41,8 +41,7 @@ models:
         agg: count_distinct
         expr: customer_id
         filter: "{{ Dimension('sales_order__is_cancelled') }} = false"
-
-  
+     
   - name: fct_order_items
     description: "Grain: 1 dòng / dòng hàng."
     semantic_model:
@@ -80,6 +79,7 @@ models:
         expr: line_cost
         filter: "{{ Dimension('sales_order__is_cancelled') }}` = false"
         hidden: true
+      
 
   - name: fct_refunds
     description: "Grain: 1 dòng / lần hoàn tiền. Thời gian = ngày hoàn tiền."

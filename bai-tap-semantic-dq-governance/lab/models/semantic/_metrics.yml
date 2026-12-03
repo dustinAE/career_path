@@ -1,0 +1,28 @@
+metrics:
+  - name: aov
+    label: AOV (Average Order Value)
+    description: "Doanh thu / số đơn (không tính đơn huỷ). Tỷ lệ của tổng, không phải trung bình của tỷ lệ."
+    type: ratio
+    numerator: revenue
+    denominator: orders
+  - name: refund_rate
+    label: Tỷ lệ hoàn trả
+    description: "Số tiền hoàn trả / doanh thu. Tỷ lệ của tổng, không phải trung bình của tỷ lệ."
+    type: ratio
+    numerator: refunds
+    denominator: revenue
+  - name: conversion_rate
+    label: Tỷ lệ chuyển đổi
+    description: "Số đơn (Không hủy ) / số phiên truy cập. Tỷ lệ của tổng, không phải trung bình của tỷ lệ."
+    type: ratio
+    numerator: orders
+    denominator: sessions
+  - name: roas
+    label: ROAS (Return on Ad Spend)
+    description: "Doanh thu / chi phí quảng cáo. Tỷ lệ của tổng, không phải trung bình của tỷ lệ."
+    type: ratio
+    numerator: revenue
+    denominator: ad_spend
+
+
+    
