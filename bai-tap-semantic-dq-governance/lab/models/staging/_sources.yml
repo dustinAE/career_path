@@ -1,3 +1,5 @@
+
+
 # Nguồn của Mây Shop. Mỗi schema là một connector (giống Fivetran/Airbyte).
 # Tuần 9 (bài Q1) bạn sẽ thêm freshness và các test Elementary vào file này.
 sources:
@@ -10,6 +12,16 @@ sources:
         error_after: {count: 36, period: hour}
     tables:
       - name: orders
+        data_tests:
+          - elementary.volume_anomalies:
+              arguments:
+                timestamp_column: order_ts
+                time_bucket: {period: day, count: 1}
+                training_period: {period: day, count: 30}
+                detection_period: {period: day, count: 2}
+                anomaly_direction: drop
+              config:
+                severity: warn
       - name: order_items
       - name: refunds
         config:
