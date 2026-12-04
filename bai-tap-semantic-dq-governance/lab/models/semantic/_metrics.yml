@@ -54,3 +54,12 @@ metrics:
     input_metric: buyers
     window: 7 days              # cửa sổ trượt [d-6, d]
     period_agg: last
+
+saved_queries:
+  - name: daily_kpis
+    query_params:
+      metrics: [revenue, orders, aov, net_revenue]
+      group_by: ["TimeDimension('metric_time', 'day')"]
+    exports:
+      - name: daily_kpis
+        config: {export_as: table, schema: semantic}
