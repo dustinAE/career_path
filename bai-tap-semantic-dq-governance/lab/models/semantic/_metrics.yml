@@ -44,3 +44,13 @@ metrics:
       - name: revenue
         offset_window: 7 days
         alias: revenue_7d_ago
+  - name: revenue_mtd
+    type: cumulative
+    input_metric: revenue
+    grain_to_date: month
+    period_agg: last
+  - name: buyers_7d
+    type: cumulative
+    input_metric: buyers
+    window: 7 days              # cửa sổ trượt [d-6, d]
+    period_agg: last
