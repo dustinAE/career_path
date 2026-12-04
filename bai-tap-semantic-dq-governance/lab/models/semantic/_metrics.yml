@@ -23,6 +23,24 @@ metrics:
     type: ratio
     numerator: revenue
     denominator: ad_spend
+  - name: gross_profit
+    type: derived
+    expr: (revenue - coalesce(cogs,0))
+    input_metrics: 
+      - name: revenue
+      - name: cogs
 
-
-    
+  - name: net_revenue
+    type: derived
+    expr: (revenue - coalesce(refunds,0))
+    input_metrics: 
+      - name: revenue
+      - name: refunds
+  - name: revenue_wow
+    type: derived
+    expr: (revenue - revenue_7d_ago) / revenue_7d_ago
+    input_metrics:
+      - name: revenue
+      - name: revenue
+        offset_window: 7 days
+        alias: revenue_7d_ago
