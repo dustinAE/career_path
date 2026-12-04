@@ -18,8 +18,8 @@ flags:
 
 vars:
   # ĐỒNG HỒ CỦA LAB — simulate.py tự cập nhật 2 dòng này mỗi lần reset/next/goto. Đừng sửa tay.
-  lab_now: "2026-12-01 06:30:00"                 # LAB_CLOCK  (macros/lab_clock.sql → current_timestamp())
-  custom_run_started_at: "2026-12-01T06:30:00"   # LAB_CLOCK  (Elementary dùng làm "bây giờ")
+  lab_now: "2026-12-08 06:30:00"                 # LAB_CLOCK  (macros/lab_clock.sql → current_timestamp())
+  custom_run_started_at: "2026-12-08T06:30:00"   # LAB_CLOCK  (Elementary dùng làm "bây giờ")
 
 models:
   lab:
